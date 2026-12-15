@@ -1,0 +1,28 @@
+[project]
+name = "holddemand"
+version = "0.3.0"
+description = "Hold demand forecasting for Koha (Assignment 3 prototype, faithful simulation)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = ["slow: trains a LightGBM model"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "eval", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "C90", "D1"]
+ignore = ["D100", "D104", "D107"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D1"]
+
+[tool.coverage.run]
+source = ["src/holddemand"]

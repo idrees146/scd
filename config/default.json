@@ -1,0 +1,19 @@
+{
+  "db_path": "data/koha_sim.db",
+  "provider": "lightgbm",
+  "ai_enabled": true,
+  "horizon_weeks": 8,
+  "target_ratios": {"default": 3.0, "TEXTBOOK": 2.0},
+  "min_history_weeks": 8,
+  "width_factor": 2.0,
+  "width_offset": 2.0,
+  "timeout_seconds": 30,
+  "max_output_factor": 10.0,
+  "max_rejected_share": 0.2,
+  "loan_weeks": 3,
+  "max_copies_per_title": 10,
+  "retention_months": 24,
+  "model_dir": "models",
+  "log_path": "logs/holddemand.log",
+  "service_url": "local"
+}
