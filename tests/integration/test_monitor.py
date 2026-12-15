@@ -1,10 +1,11 @@
 """AI01 gate and accuracy monitor (FR AI01, failure scenario F3)."""
 
+from tests.conftest import FakeProvider
+
 from holddemand.data.db import retrieve_data
 from holddemand.data.extractor import DemandExtractor
 from holddemand.service import monitor
 from holddemand.service.nightly import run_nightly
-from tests.conftest import FakeProvider
 
 
 def test_gate_rule():
@@ -32,7 +33,6 @@ class OracleProvider:
         self.actual, self.end_week = actual, end_week
 
     def forecast(self, snap, horizon):
-        import numpy as np
 
         from holddemand.domain import ForecastResult
         rows = [list(self.actual.biblionumbers).index(b) for b in snap.biblionumbers]

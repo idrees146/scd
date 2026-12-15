@@ -17,14 +17,20 @@ def passes_gate(mae_model: float, mae_baseline: float, gate: float = GATE) -> bo
 
 
 def enforce(conn: sqlite3.Connection) -> str:
-    """Switch the provider setting to SBA if the model lost to SBA in the last 4 checked runs."""
+    """Switch the provider to SBA if the model failed the AI01 gate in the last 4 checked runs.
+
+    D-02 fix: the first version switched only when the model was worse than SBA, so a model
+    that was just 1% to 9% better stayed active, which AI01 does not allow.
+    """
     rows = conn.execute(
         "SELECT mae_model, mae_baseline FROM hd_run_log WHERE mae_model IS NOT NULL "
         "ORDER BY run_id DESC LIMIT ?", (WEEKS_WORSE,)
     ).fetchall()
-    if len(rows) == WEEKS_WORSE and all(r["mae_model"] > r["mae_baseline"] for r in rows):
+    if len(rows) == WEEKS_WORSE and not any(
+        passes_gate(r["mae_model"], r["mae_baseline"]) for r in rows
+    ):
         store_data(conn, {"provider": "sba"})
-        audit.event("provider_switched", to="sba", reason="model worse than baseline 4 weeks")
+        audit.event("provider_switched", to="sba", reason="model failed the AI01 gate in 4 runs")
         return "sba"
     return "unchanged"
 
