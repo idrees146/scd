@@ -58,9 +58,13 @@ def copies_needed(peak: float, target: float, holdable: int, pending: int) -> in
 
 
 def is_uncertain(r: RuleInput, width_factor: float, width_offset: float) -> bool:
-    """AI-02: range over the horizon wider than width_factor times the median plus offset."""
-    width = float(r.high.sum() - r.low.sum())
-    return width > width_factor * float(r.median.sum()) + width_offset
+    """AI-02: in any week, the 80% range is wider than width_factor times the median plus offset.
+
+    D-01 fix: the first version compared totals over the whole horizon, which added the
+    offset only once and flagged 88% of titles in run 1.
+    """
+    width = r.high - r.low
+    return bool((width > width_factor * r.median + width_offset + 1e-9).any())
 
 
 def recommend(r: RuleInput, s) -> Recommendation:

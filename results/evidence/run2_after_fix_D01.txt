@@ -1,0 +1,4 @@
+run 2: status=ok provider=lightgbm titles=595 error=None time=589 ms
+  blocked       origin=ai       titles=15   to_buy=9
+  needs_review  origin=ai       titles=94   to_buy=82
+  ok            origin=ai       titles=486  to_buy=16

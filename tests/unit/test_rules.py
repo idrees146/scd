@@ -10,8 +10,8 @@ from holddemand.rules.recommendation import (
 
 def rule_input(median, width, history=52, active=0, holdable=2, pending=0, itype="BOOK"):
     med = np.asarray(median, dtype=float)
-    return RuleInput(1, itype, active, holdable, pending, history, med,
-                     np.clip(med - width / 2, 0, None), med + width / 2, "ai")
+    # low = median, high = median + width, so the width is exact (no clipping at zero)
+    return RuleInput(1, itype, active, holdable, pending, history, med, med, med + width, "ai")
 
 
 @pytest.mark.parametrize("peak,target,holdable,pending,expected", [
