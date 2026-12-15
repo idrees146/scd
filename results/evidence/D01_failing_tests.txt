@@ -1,0 +1,5 @@
+=========================== short test summary info ============================
+FAILED tests/unit/test_rules.py::test_tc12_narrow_range_is_accepted - Asserti...
+FAILED tests/unit/test_rules.py::test_tc29_exactly_at_threshold_is_accepted_every_time
+FAILED tests/unit/test_rules.py::test_low_demand_title_with_normal_spread_is_not_flagged
+3 failed, 17 passed in 0.08s

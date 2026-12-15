@@ -1,0 +1,26 @@
+trained lgbm-w156-s1 on 156 weeks, 600 titles
+run 1: status=ok provider=lightgbm titles=595 error=None time=794 ms
+  blocked       origin=ai       titles=15   to_buy=9
+  needs_review  origin=ai       titles=521  to_buy=98
+  ok            origin=ai       titles=59   to_buy=0
+run 1  id    title  queue (80% range)  copies  status        label
+       414   417     61 (52 to 92)      20      blocked       AI forecast
+       500   503     66 (66 to 88)      19      blocked       AI forecast
+       34    34      47 (46 to 63)      14      blocked       AI forecast
+       590   594     44 (39 to 64)      13      blocked       AI forecast
+       242   244     39 (26 to 78)      13      blocked       AI forecast
+       439   442     39 (26 to 79)      13      blocked       AI forecast
+       510   513     40 (34 to 82)      11      blocked       AI forecast
+       263   266     37 (30 to 47)      11      blocked       AI forecast
+       141   141     36 (36 to 55)      11      blocked       AI forecast
+       470   473     38 (38 to 52)      10      needs_review  AI forecast
+{"ts": "2026-12-15T17:14:47+00:00", "event": "title_skipped", "run_id": 1, "biblionumber": 159, "reason": "missing item type"}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "title_skipped", "run_id": 1, "biblionumber": 195, "reason": "missing item type"}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "title_skipped", "run_id": 1, "biblionumber": 246, "reason": "missing item type"}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "title_skipped", "run_id": 1, "biblionumber": 532, "reason": "missing item type"}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "title_skipped", "run_id": 1, "biblionumber": 600, "reason": "missing item type"}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "run_finished", "run_id": 1, "provider": "lightgbm", "model_version": "lgbm-w156-s1", "status": "ok", "error_code": null, "titles": 595, "provider_latency_ms": 189.3, "total_latency_ms": 793.7, "needs_review": 521, "blocked": 15}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "recommendation", "run_id": 1, "biblionumber": 1, "origin": "ai", "expected_queue": 0, "range": [0, 5], "copies": 0, "status": "needs_review", "reason": "wide forecast range"}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "recommendation", "run_id": 1, "biblionumber": 2, "origin": "ai", "expected_queue": 1, "range": [1, 5], "copies": 0, "status": "needs_review", "reason": "wide forecast range"}
+{"ts": "2026-12-15T17:14:47+00:00", "event": "recommendation", "run_id": 1, "biblionumber": 3, "origin": "ai", "expected_queue": 0, "range": [0, 4],
+[exited with code 0]
