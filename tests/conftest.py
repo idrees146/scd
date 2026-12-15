@@ -64,7 +64,8 @@ def conn(settings):
                       (rid, cal.week_start(cal.N_WEEKS - 1).isoformat(), bib))
             rid += 1
     c.commit()
-    return c
+    yield c
+    c.close()
 
 
 class FakeProvider:
@@ -121,4 +122,5 @@ def sim(tmp_path_factory):
     conn = connect(db)
     snap = DemandExtractor(conn).extract()
     models = lgbm.train(snap.upto(148), 8, seed=1)
-    return conn, snap, models
+    yield conn, snap, models
+    conn.close()

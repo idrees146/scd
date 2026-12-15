@@ -67,4 +67,5 @@ def test_tc30_empty_dataset_uses_traditional_path(settings, tmp_path):
     run_id = run_nightly(conn, settings, LightGBMProvider(tmp_path / "none"))
     row = conn.execute("SELECT status, titles_processed, provider_used FROM hd_run_log "
                        "WHERE run_id=?", (run_id,)).fetchone()
+    conn.close()
     assert row["titles_processed"] == 0 and row["provider_used"] == "sba"

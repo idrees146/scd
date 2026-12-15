@@ -173,6 +173,7 @@ def main(argv: list[str] | None = None) -> None:
     conn.commit()
     counts = {t: conn.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
               for t in ("biblio", "items", "reserves", "old_reserves", "old_issues", "aqorders")}
+    conn.close()
     print("Generated simulated Koha data:", counts)
 
 
