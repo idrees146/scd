@@ -13,6 +13,7 @@ from holddemand.config import settings as cfg
 from holddemand.data.db import connect, create_schema, retrieve_data
 from holddemand.data.extractor import DemandExtractor
 from holddemand.data.koha_report import hold_ratios
+from holddemand.rules.validator import ValidationError
 from holddemand.service import audit, review
 from holddemand.service.nightly import run_nightly
 
@@ -79,8 +80,12 @@ def cmd_list(args) -> None:
 def cmd_review(args) -> None:
     """Record one librarian decision."""
     conn, _ = _open()
-    out = review.decide(conn, args.id, args.staff, args.action, args.quantity, args.reason,
-                        args.confirm)
+    try:
+        out = review.decide(conn, args.id, args.staff, args.action, args.quantity, args.reason,
+                            args.confirm)
+    except (ValidationError, review.PermissionDeniedError) as exc:
+        print(f"refused: {exc}")
+        raise SystemExit(2) from exc
     print(json.dumps(out))
 
 
