@@ -1,0 +1,6 @@
+E       AssertionError: assert 'unchanged' == 'sba'
+E         
+E         - sba
+E         + unchanged
+FAILED tests/integration/test_monitor.py::test_ai01_model_only_5_percent_better_is_switched_off
+1 failed, 3 passed in 2.25s
