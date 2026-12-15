@@ -1,0 +1,17 @@
+package    fan_out  depends on
+ai         3        config, data, domain
+cli        4        ai, config, data, service
+config     0        -
+data       1        domain
+domain     0        -
+rules      1        domain
+service    5        ai, config, data, domain, rules
+
+package    fan_in   used by
+ai         2        cli, service
+cli        0        -
+config     3        ai, cli, service
+data       3        ai, cli, service
+domain     4        ai, data, rules, service
+rules      1        service
+service    1        cli

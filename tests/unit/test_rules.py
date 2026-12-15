@@ -4,7 +4,11 @@ import numpy as np
 import pytest
 
 from holddemand.rules.recommendation import (
-    RuleInput, copies_needed, is_uncertain, peak_queue, recommend,
+    RuleInput,
+    copies_needed,
+    is_uncertain,
+    peak_queue,
+    recommend,
 )
 
 

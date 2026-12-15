@@ -12,7 +12,7 @@ ACQ_URL = "/cgi-bin/koha/acqui/neworderempty.pl?biblionumber={bib}"
 ACTIONS = ("accepted", "changed", "rejected")
 
 
-class PermissionDenied(PermissionError):
+class PermissionDeniedError(PermissionError):
     """The staff member lacks the plugins_tool permission."""
 
 
@@ -30,7 +30,7 @@ def decide(conn: sqlite3.Connection, recommendation_id: int, reviewer: int, acti
     """Store one decision and return where the librarian goes next."""
     if not has_permission(conn, reviewer):
         audit.event("access_denied", reviewer_id=reviewer, recommendation_id=recommendation_id)
-        raise PermissionDenied("plugins_tool permission required")
+        raise PermissionDeniedError("plugins_tool permission required")
     rec = conn.execute(
         "SELECT * FROM hd_recommendation WHERE recommendation_id=?", (recommendation_id,)
     ).fetchone()

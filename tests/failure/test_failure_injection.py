@@ -1,16 +1,18 @@
 """Group E: failure injection (TC-14, TC-20 to TC-25). Each fault is caused on purpose."""
 
 import json
+from pathlib import Path
+
+from tests.conftest import FakeProvider
 
 from holddemand.ai.lightgbm_provider import LightGBMProvider
 from holddemand.data.extractor import DemandExtractor
 from holddemand.rules.validator import ValidationError, check_snapshot
 from holddemand.service.nightly import run_nightly
-from tests.conftest import FakeProvider
 
 
 def finished(settings):
-    lines = [json.loads(x) for x in open(settings.log_path)]
+    lines = [json.loads(x) for x in Path(settings.log_path).read_text().splitlines()]
     return [x for x in lines if x["event"] == "run_finished"][-1]
 
 
@@ -65,7 +67,7 @@ def test_tc25_invalid_credentials(conn, settings, monkeypatch):
     monkeypatch.setenv("HD_SERVICE_TOKEN", "expired-token-999")
     run_id = run_nightly(conn, settings, FakeProvider(mode="auth"))
     assert tuple(summary(conn, run_id)) == ("fallback", "sba", "auth_failed")
-    assert "expired-token" not in open(settings.log_path).read()
+    assert "expired-token" not in Path(settings.log_path).read_text()
 
 
 def test_provider_crash_does_not_stop_run(conn, settings):

@@ -1,0 +1,103 @@
+src/holddemand/cli.py
+    F 46:0 cmd_nightly - A
+    F 62:0 cmd_list - A
+    F 87:0 cmd_report - A
+    F 20:0 _open - A
+    F 29:0 cmd_train - A
+    F 79:0 cmd_review - A
+    F 94:0 main - A
+src/holddemand/domain.py
+    M 35:4 Snapshot.subset - A
+    C 65:0 ProviderError - A
+    C 11:0 Snapshot - A
+    M 68:4 ProviderError.__init__ - A
+    M 27:4 Snapshot.n_weeks - A
+    M 31:4 Snapshot.history_weeks - A
+    M 43:4 Snapshot.upto - A
+    C 53:0 ForecastResult - A
+src/holddemand/rules/validator.py
+    F 29:0 check_snapshot - B
+    F 68:0 clean_reason - B
+    F 52:0 check_output - A
+    C 17:0 ValidationError - A
+    C 22:0 InputCheck - A
+src/holddemand/rules/recommendation.py
+    F 70:0 recommend - A
+    F 45:0 peak_queue - A
+    F 55:0 copies_needed - A
+    F 60:0 is_uncertain - A
+    C 15:0 RuleInput - A
+    C 31:0 Recommendation - A
+src/holddemand/ai/base.py
+    C 11:0 ForecastProvider - A
+    M 16:4 ForecastProvider.forecast - A
+src/holddemand/ai/features.py
+    F 34:0 matrix - A
+    F 56:0 training_set - A
+    F 19:0 _lag - A
+    F 23:0 _mean - A
+    F 27:0 _since_last - A
+src/holddemand/ai/lightgbm_provider.py
+    F 67:0 predict - A
+    C 28:0 QuantileModels - A
+    F 56:0 train - A
+    M 43:4 QuantileModels.load - A
+    C 80:0 LightGBMProvider - A
+    M 34:4 QuantileModels.save - A
+    M 89:4 LightGBMProvider.forecast - A
+    M 85:4 LightGBMProvider.__init__ - A
+src/holddemand/ai/sba.py
+    F 15:0 sba_path - A
+    C 46:0 SBAProvider - A
+    F 40:0 poisson_range - A
+    M 52:4 SBAProvider.forecast - A
+src/holddemand/ai/registry.py
+    F 11:0 make_provider - A
+src/holddemand/data/koha_report.py
+    F 22:0 hold_ratios - B
+src/holddemand/data/db.py
+    F 12:0 connect - A
+    F 31:0 retrieve_data - A
+    F 39:0 store_data - A
+    F 22:0 create_schema - A
+src/holddemand/data/extractor.py
+    M 44:4 DemandExtractor.extract - C
+    C 38:0 DemandExtractor - B
+    M 41:4 DemandExtractor.__init__ - A
+src/holddemand/data/calendar.py
+    F 14:0 week_index - A
+    F 21:0 week_start - A
+    F 26:0 iso_week - A
+src/holddemand/service/nightly.py
+    F 160:0 finish_run - B
+    F 102:0 check_output - A
+    F 132:0 store - A
+    F 87:0 forecast_with_fallback - A
+    F 119:0 build_recommendations - A
+    F 46:0 run_nightly - A
+    F 69:0 extract_valid - A
+    F 41:0 now - A
+    F 60:0 start_run - A
+    F 78:0 call_with_timeout - A
+    C 31:0 Outcome - A
+src/holddemand/service/review.py
+    F 27:0 decide - C
+    F 19:0 has_permission - A
+    C 15:0 PermissionDeniedError - A
+src/holddemand/service/audit.py
+    F 14:0 setup - A
+    F 27:0 event - A
+src/holddemand/service/monitor.py
+    F 32:0 score_run - B
+    F 19:0 enforce - A
+    F 14:0 passes_gate - A
+src/holddemand/config/settings.py
+    F 55:0 validate - B
+    F 70:0 load - B
+    C 24:0 Settings - A
+    M 46:4 Settings.target_for - A
+    C 19:0 SettingsError - A
+    M 50:4 Settings.with_changes - A
+
+82 blocks (classes, functions, methods) analyzed.
+Average complexity: A (2.8902439024390243)

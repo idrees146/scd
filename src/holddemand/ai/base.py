@@ -14,5 +14,5 @@ class ForecastProvider(Protocol):
     name: str
 
     def forecast(self, snapshot: Snapshot, horizon: int) -> ForecastResult:
-        """Return median, low and high arrays of shape (n_titles, horizon) or raise ProviderError."""
+        """Return median, low, high arrays (n_titles, horizon) or raise ProviderError."""
         ...

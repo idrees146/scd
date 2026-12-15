@@ -11,6 +11,9 @@ from holddemand.data.db import connect, create_schema
 from holddemand.domain import ForecastResult
 from holddemand.service import audit
 
+ROOT = __import__('pathlib').Path(__file__).resolve().parents[1]
+__import__('sys').path.insert(0, str(ROOT / 'scripts'))
+
 
 @pytest.fixture
 def settings(tmp_path):
@@ -105,3 +108,17 @@ class FakeProvider:
 @pytest.fixture
 def fake():
     return FakeProvider
+
+
+@pytest.fixture(scope="session")
+def sim(tmp_path_factory):
+    """A small simulated library (150 titles, seed 7) and a model trained on it."""
+    import generate_data
+    from holddemand.ai import lightgbm_provider as lgbm
+    from holddemand.data.extractor import DemandExtractor
+    db = tmp_path_factory.mktemp("sim") / "sim.db"
+    generate_data.main(["--db", str(db), "--titles", "150", "--seed", "7"])
+    conn = connect(db)
+    snap = DemandExtractor(conn).extract()
+    models = lgbm.train(snap.upto(148), 8, seed=1)
+    return conn, snap, models

@@ -35,9 +35,10 @@ def test_tc04_out_of_range_values_rejected_boundaries_accepted(conn):
 
 
 def test_tc04_review_quantity_bounds(conn, settings):
+    from tests.conftest import FakeProvider
+
     from holddemand.service import review
     from holddemand.service.nightly import run_nightly
-    from tests.conftest import FakeProvider
     run_nightly(conn, settings, FakeProvider())
     rid = conn.execute("SELECT recommendation_id FROM hd_recommendation "
                        "WHERE status != 'blocked' LIMIT 1").fetchone()[0]

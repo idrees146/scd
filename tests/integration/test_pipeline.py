@@ -1,16 +1,17 @@
 """Groups B, C and D: integration of extractor, provider, rules, storage and review."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
+from tests.conftest import FakeProvider
 
 from holddemand.ai.registry import make_provider
 from holddemand.ai.sba import SBAProvider
 from holddemand.data.koha_report import hold_ratios
 from holddemand.service import review
 from holddemand.service.nightly import run_nightly
-from tests.conftest import FakeProvider
 
 
 def run_row(conn, run_id):
@@ -26,7 +27,7 @@ def test_tc07_output_breaking_rule_is_blocked_and_fallback_used(conn, settings):
     first = conn.execute("SELECT origin FROM hd_recommendation WHERE run_id=? "
                          "ORDER BY biblionumber LIMIT 1", (run_id,)).fetchone()
     assert first["origin"] == "baseline"
-    log = open(settings.log_path).read()
+    log = Path(settings.log_path).read_text()
     assert '"event": "output_rejected"' in log
 
 
@@ -48,14 +49,14 @@ def test_tc09_result_object_has_required_fields(conn, settings):
 
 
 def test_tc10_provider_swapped_by_configuration_only(conn, settings, tmp_path):
-    from holddemand.data.db import retrieve_data, store_data
     from holddemand.config import settings as cfg
+    from holddemand.data.db import retrieve_data, store_data
     store_data(conn, {"provider": "sba"})
     s = cfg.load(db_overrides=retrieve_data(conn)).with_changes(
         db_path=":memory:", log_path=settings.log_path)
     run_id = run_nightly(conn, s)
     assert run_row(conn, run_id)["provider_used"] == "sba"
-    assert '"model_version": "sba-alpha0.1"' in open(settings.log_path).read()
+    assert '"model_version": "sba-alpha0.1"' in Path(settings.log_path).read_text()
 
 
 def test_tc11_malformed_response_handled(conn, settings):
@@ -74,11 +75,11 @@ def test_tc16_result_stored_with_metadata(conn, settings):
 
 def test_tc17_log_is_complete_and_safe(conn, settings):
     run_nightly(conn, settings, FakeProvider())
-    lines = [json.loads(x) for x in open(settings.log_path)]
+    lines = [json.loads(x) for x in Path(settings.log_path).read_text().splitlines()]
     fin = [x for x in lines if x["event"] == "run_finished"][0]
     for key in ("run_id", "provider", "model_version", "provider_latency_ms", "status"):
         assert key in fin
-    text = open(settings.log_path).read()
+    text = Path(settings.log_path).read_text()
     for secret in ("secret.patron@example.org", "23000010", "Secret"):
         assert secret not in text
 
@@ -131,9 +132,9 @@ def test_tc34_access_control(conn, settings):
     run_id = run_nightly(conn, settings, FakeProvider())
     rid = conn.execute("SELECT MIN(recommendation_id) FROM hd_recommendation WHERE run_id=?",
                        (run_id,)).fetchone()[0]
-    with pytest.raises(review.PermissionDenied):
+    with pytest.raises(review.PermissionDeniedError):
         review.decide(conn, rid, 2, "rejected", reason="not mine")
-    assert '"event": "access_denied"' in open(settings.log_path).read()
+    assert '"event": "access_denied"' in Path(settings.log_path).read_text()
 
 
 def test_blocked_title_can_only_be_rejected(conn, settings):
