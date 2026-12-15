@@ -42,7 +42,7 @@ results/                     evaluation output and evidence files
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt
+pip install -r requirements_dev.txt
 export PYTHONPATH=src                # Windows: set PYTHONPATH=src
 ```
 
