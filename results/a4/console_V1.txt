@@ -1,0 +1,3 @@
+V1 run 1: pass 17/30  MAE 4.761  bias -4.732  median 15.5 ms  max 19.2 ms  train 26.0 s
+V1 run 2: pass 17/30  MAE 4.761  bias -4.732  median 19.8 ms  max 24.3 ms  train 25.2 s
+V1 run 3: pass 17/30  MAE 4.761  bias -4.732  median 15.9 ms  max 18.5 ms  train 31.5 s

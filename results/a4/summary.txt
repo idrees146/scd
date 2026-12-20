@@ -1,0 +1,32 @@
+== Pass rate, all cases
+V0: run 1: 11/30
+V1: run 1: 17/30, run 2: 17/30, run 3: 17/30
+V2: run 1: 21/30, run 2: 21/30, run 3: 21/30
+== Pass rate per category (run 1)
+V0 common 1/15  rare 10/10  difficult 0/5
+V1 common 6/15  rare 10/10  difficult 1/5
+V2 common 8/15  rare 10/10  difficult 3/5
+== MAE and bias of the 8 week total (run 1)
+V0: MAE 6.109  bias +3.404  sum abs error 183.274
+V1: MAE 4.761  bias -4.732  sum abs error 142.837
+V2: MAE 2.821  bias -1.659  sum abs error 84.631
+== Consistency (same pass or fail and same output in all runs)
+V1: 30/30
+V2: 30/30
+== Fallback used (all runs)
+V1: 0
+V2: 0
+== Response time per case (run 1), training time per run
+V0: median 14.0 ms  slowest 20.6 ms  train [('1', '0.0')]  1,000 requests = 14.0 s = 0.000117 kWh = Rs 0.0070
+V1: median 15.5 ms  slowest 19.2 ms  train [('1', '26.0'), ('2', '25.2'), ('3', '31.5')]  1,000 requests = 15.5 s = 0.000129 kWh = Rs 0.0078
+V2: median 17.0 ms  slowest 24.9 ms  train [('1', '24.3'), ('2', '25.7'), ('3', '35.4')]  1,000 requests = 17.0 s = 0.000141 kWh = Rs 0.0085
+== V2 against V0 (run 1)
+V2 pass, V0 pass: 11  A4-04 A4-16 A4-17 A4-18 A4-19 A4-20 A4-21 A4-22 A4-23 A4-24 A4-25
+V2 pass, V0 fail: 10  A4-01 A4-02 A4-03 A4-07 A4-08 A4-09 A4-13 A4-27 A4-29 A4-30
+V2 fail, V0 pass: 0  
+V2 fail, V0 fail: 9  A4-05 A4-06 A4-10 A4-11 A4-12 A4-14 A4-15 A4-26 A4-28
+== V2 against V1 (run 1)
+V2 pass, V1 pass: 14  A4-01 A4-03 A4-08 A4-13 A4-16 A4-17 A4-18 A4-19 A4-20 A4-21 A4-22 A4-23 A4-24 A4-25
+V2 pass, V1 fail: 7  A4-02 A4-04 A4-07 A4-09 A4-27 A4-29 A4-30
+V2 fail, V1 pass: 3  A4-06 A4-12 A4-28
+V2 fail, V1 fail: 6  A4-05 A4-10 A4-11 A4-14 A4-15 A4-26

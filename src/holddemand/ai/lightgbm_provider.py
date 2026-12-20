@@ -43,7 +43,7 @@ class QuantileModels:
 
     @classmethod
     def load(cls, folder: str | Path) -> QuantileModels:
-        """Load the active model version or raise ProviderError('model_missing')."""
+        """Load the active model version or raise ProviderError (model_missing, model_outdated)."""
         folder = Path(folder)
         try:
             version = json.loads((folder / "active.json").read_text())["version"]
@@ -52,11 +52,14 @@ class QuantileModels:
             }
         except (OSError, KeyError, ValueError, lgb.basic.LightGBMError) as exc:
             raise ProviderError("model_missing", f"cannot load model from {folder}") from exc
+        central = boosters["median"].dump_model().get("objective", "")
+        if not central.startswith("poisson"):  # D-03: a V1 model would bring the R12 bias back
+            raise ProviderError("model_outdated", f"central model is {central!r}; retrain")
         return cls(boosters, version)
 
 
 def train(snap: Snapshot, horizon: int, seed: int = 1, version: str | None = None):
-    """Train the mean model and the two quantile models on every snapshot origin."""
+    """Train the mean model and the two quantile models on every snapshot origin (FR01, R12)."""
     x, y = features.training_set(snap, horizon)
     boosters = {}
     for key, alpha in QUANTILES.items():

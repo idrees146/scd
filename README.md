@@ -73,6 +73,28 @@ python eval/backtest.py --seeds 1 2 3            # about 20 to 40 minutes
 Results in the report were produced with the exact versions in `requirements*.txt`,
 generator seed 42, 600 titles, model seeds 1 to 3, origins 108 to 148 every 4 weeks.
 
+## Assignment 4: V0, V1 and V2 on a new test set
+
+V0 is SBA, V1 is the LightGBM module at tag `a3-final`, V2 is the same module at tag `a4-final`
+(Poisson mean model for the central forecast; fixes the under forecast bias, risk R12).
+Plan, pass rule and criteria (written before the runs): `docs/a4_plan.md`.
+Prompt and raw tool output for the change: `docs/a4_ai_change/`.
+
+```bash
+python scripts/generate_data.py --db data/koha_a4.db --titles 600 --seed 2027   # new library
+python eval/a4_testset.py                       # 30 cases -> eval/a4_testset.csv
+git worktree add ../v1 a3-final                 # V1 exactly as submitted
+python eval/a4_compare.py --version V0 --src src --runs 1
+python eval/a4_compare.py --version V1 --src ../v1/src --runs 3
+python eval/a4_compare.py --version V2 --src src --runs 3
+python eval/a4_summary.py                       # every figure in the report
+python -m pytest -v                             # A3 suite plus TC-40 to TC-47
+```
+
+Results: `results/a4/a4_results.csv` (one row per case, version and run), `results/a4/summary.txt`,
+console logs and test outputs in `results/a4/`. A model folder saved by V1 is refused by V2
+(error `model_outdated`, SBA fallback): run `python -m holddemand.cli train --seed 1` after updating.
+
 ## Authors
 
 Muhammad Idrees (FA23-BSE-073), Muhammad Sanan (FA23-BSE-074). BS Software Engineering,

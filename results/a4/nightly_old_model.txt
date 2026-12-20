@@ -1,0 +1,3 @@
+  blocked       origin=baseline titles=30   to_buy=24
+  needs_review  origin=baseline titles=2    to_buy=2
+  ok            origin=baseline titles=563  to_buy=88

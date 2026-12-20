@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+collecting ... collected 8 items
+
+tests/ai/test_v2_mean_model.py::test_tc40_boundary_horizon_and_one_week_history PASSED [ 12%]
+tests/ai/test_v2_mean_model.py::test_tc41_invalid_input_rejected_before_the_model PASSED [ 25%]
+tests/ai/test_v2_mean_model.py::test_tc42_malformed_mean_output_falls_back PASSED [ 37%]
+tests/ai/test_v2_mean_model.py::test_tc43_slow_mean_model_times_out_and_falls_back PASSED [ 50%]
+tests/ai/test_v2_mean_model.py::test_tc44_mean_is_kept_as_centre_and_range_widened PASSED [ 62%]
+tests/ai/test_v2_mean_model.py::test_tc45_bias_smaller_than_the_median_model PASSED [ 75%]
+tests/ai/test_v2_mean_model.py::test_tc46_same_seed_same_mean_model PASSED [ 87%]
+tests/ai/test_v2_mean_model.py::test_tc47_model_saved_by_v1_is_not_used_silently PASSED [100%]
+
+============================== 8 passed in 35.81s ==============================

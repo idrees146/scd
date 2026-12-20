@@ -1,0 +1,3 @@
+  blocked       origin=ai       titles=17   to_buy=11
+  needs_review  origin=ai       titles=24   to_buy=18
+  ok            origin=ai       titles=554  to_buy=80
