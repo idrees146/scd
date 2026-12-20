@@ -1,0 +1,2 @@
+patching file src/holddemand/ai/lightgbm_provider.py
+Hunk #3 succeeded at 58 with fuzz 1.
