@@ -81,7 +81,7 @@ def main(argv=None):
         w.writerow(["case_id", "category", "biblionumber", "profile", "history_weeks",
                     "mean_per_week_before", "why_chosen", "actual_8_weeks", "actual_weekly"])
         for i, (k, cat, why) in enumerate(cases, start=1):
-            w.writerow([f"A4-{i:02d}", cat, int(snap.biblionumbers[k]), profiles[k],
+            w.writerow([f"C{i:02d}", cat, int(snap.biblionumbers[k]), profiles[k],
                         int(min(hist[k], 156)), f"{mean26[k]:.2f}", why, int(future[k].sum()),
                         " ".join(str(int(v)) for v in future[k])])
     print(f"wrote {len(cases)} cases to {args.out}")
